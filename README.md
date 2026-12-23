@@ -5,7 +5,7 @@ A Claude Code plugin that moves a thread to a Claude cloud session, so the work 
 ## Install
 
 ```
-claude plugin marketplace add abtion/cloud-handoff
+claude plugin marketplace add jannick-holm/cloud-handoff
 claude plugin install cloud@cloud-handoff
 ```
 

@@ -1,7 +1,7 @@
 {
   "name": "cloud-handoff",
   "description": "Move Claude Code threads to a Claude cloud session and back",
-  "owner": { "name": "Abtion" },
+  "owner": { "name": "jannick-holm" },
   "plugins": [
     {
       "name": "cloud",
