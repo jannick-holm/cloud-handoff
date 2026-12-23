@@ -10,7 +10,7 @@ const parts = {
   },
   night: {
     value: "Night, computer off",
-    say: ["The cloud session commits to your branch. Your computer can be off."],
+    say: ["Each new leaf is a commit. Your computer can be off."],
   },
   morning: {
     value: "Morning, back at your desk",
@@ -18,7 +18,10 @@ const parts = {
   },
 };
 
+const turns = [[21, 26], [72, 78]];
+
 let time = Number(dial.value);
+let settled = time;
 let frame = 0;
 
 function partOf(value) {
@@ -52,6 +55,7 @@ function travel(to) {
   const from = time >= to ? 0 : time;
   if (still.matches) {
     show(to);
+    settled = to;
     return;
   }
   const began = performance.now();
@@ -61,6 +65,7 @@ function travel(to) {
     const eased = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
     show(from + (to - from) * eased);
     if (t < 1) frame = requestAnimationFrame(step);
+    else settled = to;
   };
   frame = requestAnimationFrame(step);
 }
@@ -68,6 +73,12 @@ function travel(to) {
 dial.addEventListener("input", () => {
   cancelAnimationFrame(frame);
   show(Number(dial.value));
+});
+
+dial.addEventListener("change", () => {
+  const turn = turns.find(([from, to]) => time > from && time < to);
+  if (turn) show(time >= settled ? turn[1] : turn[0]);
+  settled = time;
 });
 
 for (const button of hero.querySelectorAll("[data-to]")) {
