@@ -3,7 +3,7 @@ name: back
 description: Bring work back into this thread from the Claude cloud session that /cloud:handoff started. Use when the user is back at the computer and wants to continue here.
 ---
 
-Bring the cloud session's work back into this conversation. Read `${CLAUDE_PLUGIN_ROOT}/helper.md` first. It explains how to run a helper job.
+Bring the cloud session's work back into this conversation. Call the Skill tool with `cloud:helper` first. It explains how to run a helper job.
 
 ## 1. Find the session
 

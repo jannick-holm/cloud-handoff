@@ -9,7 +9,7 @@ Move the work in this conversation to a Claude cloud session. Typing this comman
 
 Next task from the user, if any: $ARGUMENTS
 
-Read `${CLAUDE_PLUGIN_ROOT}/helper.md` first. It explains how to find the cloud environment and how to run a helper job.
+Call the Skill tool with `cloud:helper` first. It explains how to find the cloud environment and how to run a helper job.
 
 ## 1. Push the branch
 

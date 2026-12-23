@@ -1,3 +1,9 @@
+---
+name: helper
+description: Steps that /cloud:handoff and /cloud:back share. Load it only when one of them says so.
+user-invocable: false
+---
+
 # The helper task
 
 A thread on the user's computer cannot start, reopen, archive or list cloud sessions itself. One scheduled task named `Cloud handoff helper` does that. It is switched off, so it never runs on its own. Every run brings its own job, so several threads can use it at the same time. Never update it.
