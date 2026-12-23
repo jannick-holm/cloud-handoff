@@ -18,7 +18,8 @@
 <body>
 <a class="skip" href="#how">Skip to how it works</a>
 
-<header class="stadium" data-leg="home">
+<main>
+<div class="stadium" data-leg="home">
   <p class="name">Cloud handoff</p>
   <nav class="links" aria-label="Page">
     <a class="to-how" href="#how">How it works</a>
@@ -41,13 +42,13 @@
     <div class="baton"><span>your branch</span></div>
   </div>
 
-  <main class="infield">
+  <div class="infield">
     <div class="pitch">
       <h1><span>Leave your desk.</span> <span>The thread keeps running.</span></h1>
       <p class="lede">Cloud handoff is a Claude Code plugin. One command sends your thread to a Claude cloud session. One command brings the work back.</p>
       <div class="install">
-        <pre id="commands"><code>claude plugin marketplace add jannick-holm/cloud-handoff
-claude plugin install cloud@cloud-handoff</code></pre>
+        <pre id="commands"><code><span>claude plugin marketplace add jannick-holm/cloud-handoff</span>
+<span>claude plugin install cloud@cloud-handoff</span></code></pre>
         <button class="copy" type="button" data-copy="commands">Copy install commands</button>
       </div>
       <p class="status" role="status">Press <code>/cloud:handoff</code> to see a lap.</p>
@@ -60,8 +61,8 @@ claude plugin install cloud@cloud-handoff</code></pre>
       <button type="button" class="run" data-run="in" aria-disabled="true"><code>/cloud:back</code></button>
       <p>when you return</p>
     </div>
-  </main>
-</header>
+  </div>
+</div>
 
 <section class="legs" id="how" aria-labelledby="how-title">
   <div class="intro">
@@ -122,7 +123,7 @@ claude plugin install cloud@cloud-handoff</code></pre>
     <div><dt>Both sides have new commits</dt><dd>Nothing is merged. You see the commits on each side.</dd></div>
     <div><dt>The repository is not on GitHub</dt><dd>The handoff stops before it changes anything.</dd></div>
   </dl>
-  <p>The commands tell Claude never to force-push, merge, or push your default branch.</p>
+  <p>Claude is told never to force-push and never to push your default branch. The cloud session is told to push only to your branch, and never to merge.</p>
 </section>
 
 <section class="start" id="install" aria-labelledby="install-title">
@@ -131,8 +132,8 @@ claude plugin install cloud@cloud-handoff</code></pre>
     <li>
       <h3>Run this in a terminal</h3>
       <div class="install">
-        <pre id="commands-again"><code>claude plugin marketplace add jannick-holm/cloud-handoff
-claude plugin install cloud@cloud-handoff</code></pre>
+        <pre id="commands-again"><code><span>claude plugin marketplace add jannick-holm/cloud-handoff</span>
+<span>claude plugin install cloud@cloud-handoff</span></code></pre>
         <button class="copy" type="button" data-copy="commands-again">Copy install commands</button>
       </div>
     </li>
@@ -147,6 +148,7 @@ claude plugin install cloud@cloud-handoff</code></pre>
   </ol>
   <p class="needs">You need Claude Code 2.1.227 or later, signed in with a claude.ai plan, and a repository on GitHub. Each handoff leaves a switched-off entry in your <a href="https://claude.ai/code/routines">scheduled tasks</a>. It does not run again.</p>
 </section>
+</main>
 
 <footer>
   <p>Made by <a href="https://github.com/jannick-holm">jannick-holm</a>. Read the <a href="https://github.com/jannick-holm/cloud-handoff">source on GitHub</a>.</p>

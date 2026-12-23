@@ -11,7 +11,7 @@ const buttons = {
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const HOME = 0.5;
 const AWAY = 2.72;
-const COMMITS = [2.12, 2.3, 2.48];
+const COMMITS = [2.06, 2.22, 2.38];
 
 let position = HOME;
 let frame = 0;
@@ -138,7 +138,7 @@ buttons.out.addEventListener("click", () => {
   say("Your branch and the handover are on their way.");
   run(AWAY, 3600, () => {
     allow("in");
-    say("Claude is working and your computer can be off. Next: ", "/cloud:back", ".");
+    say("Your computer can be off. Next: ", "/cloud:back", ".");
   });
 });
 

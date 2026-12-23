@@ -271,7 +271,8 @@ h1 span { display: block; }
   overflow-wrap: anywhere;
 }
 
-.install pre code { font-size: inherit; }
+.install pre code { display: grid; font-size: inherit; }
+.install pre span { padding-left: 2ch; text-indent: -2ch; }
 
 .copy {
   padding: 0.85rem 1.4rem;
@@ -441,10 +442,19 @@ footer {
     gap: clamp(1rem, 3svh, 2rem) clamp(1rem, 6vw, 4rem);
   }
 
-  .infield { padding-inline: clamp(1.25rem, 4vw, 3rem); }
+  .infield { padding: 2.75rem clamp(1.25rem, 4vw, 3rem); }
   .pitch { max-width: 38rem; }
   h1 { font-size: clamp(2rem, 6vw, 4rem); }
   .exchange-in, .exchange-out { justify-self: center; }
+}
+
+@media (max-width: 1120px) {
+  .stadium {
+    --bar: 3.25rem;
+    padding-block: calc(var(--bar) + var(--band));
+  }
+
+  .track { inset-block: var(--bar); }
 }
 
 @media (max-width: 760px) {
@@ -452,7 +462,6 @@ footer {
 
   .stadium {
     --gap: 8px;
-    --bar: 3.25rem;
     --lane: 24px;
     --lanes: 2;
     --bend: 84px;
@@ -466,6 +475,8 @@ footer {
   .to-github { top: 0.65rem; right: 1.1rem; }
   .to-install { top: 0.65rem; bottom: auto; right: 5.5rem; }
   .to-how, .line-2 { display: none; }
+  .paint { font-size: 17px; }
+  .status { min-height: 3em; }
   .commit { width: 10px; height: 10px; padding: 0; font-size: 0; }
   .infield { padding: 1.6rem 0.9rem 1.25rem; gap: 1.1rem 0.5rem; }
   .exchange { white-space: nowrap; }
