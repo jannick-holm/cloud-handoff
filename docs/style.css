@@ -288,6 +288,7 @@ h1 span { display: block; }
 .end code { font-size: 1.0625rem; font-weight: 600; }
 
 .status {
+  text-wrap: balance;
   color: #fff;
   font-size: 1.1875rem;
   font-weight: 600;
