@@ -1,0 +1,12 @@
+{
+  "name": "cloud-handoff",
+  "description": "Move Claude Code threads to a Claude cloud session and back",
+  "owner": { "name": "Abtion" },
+  "plugins": [
+    {
+      "name": "cloud",
+      "source": "./plugins/cloud",
+      "description": "Hand a Claude Code thread to a cloud session so work goes on while your computer is off, then bring it back"
+    }
+  ]
+}

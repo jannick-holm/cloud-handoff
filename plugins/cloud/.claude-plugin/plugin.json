@@ -1,0 +1,8 @@
+{
+  "name": "cloud",
+  "displayName": "Cloud handoff",
+  "description": "Hand a Claude Code thread to a cloud session so work goes on while your computer is off, then bring it back",
+  "author": { "name": "Abtion" },
+  "keywords": ["cloud", "handoff", "t3-code"],
+  "engines": { "claude-code": ">=2.1.227" }
+}

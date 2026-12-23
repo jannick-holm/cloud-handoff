@@ -1,0 +1,59 @@
+# Cloud handoff
+
+A Claude Code plugin that moves a thread to a Claude cloud session, so the work goes on while your computer is off, and brings it back into the same thread.
+
+## Install
+
+```
+claude plugin marketplace add abtion/cloud-handoff
+claude plugin install cloud@cloud-handoff
+```
+
+You need:
+
+- Claude Code 2.1.227 or later, signed in with a claude.ai plan (not an API key)
+- GitHub connected to your Claude account: run `/web-setup` once
+- A repository on GitHub
+
+## Use
+
+Before you leave, in the thread you are working in:
+
+```
+/cloud:handoff finish the form validation and get the tests passing
+```
+
+You get a link to the cloud session. Follow it or reply to it there, or in the Claude app. When you are back, in the same thread:
+
+```
+/cloud:back
+```
+
+It works in any app that runs Claude Code, such as the terminal or T3 Code.
+
+## What it does
+
+`/cloud:handoff`
+
+1. Commits the thread's work and pushes the branch. On the default branch it makes a new branch first. It asks about files that look like secrets or belong to other work.
+2. Uses your cloud environment. If you have several, it asks which one and remembers it for the repository.
+3. Writes a handover from the conversation and starts one cloud session with it.
+
+`/cloud:back`
+
+1. Reads what the cloud session did.
+2. Fast-forwards the branch. It stops if both sides changed.
+3. Reports what was done, decided and left over.
+
+To change the environment for a repository, run `git config --unset claude.cloudenvironment` and hand off again.
+
+## Good to know
+
+- The cloud session gets a written handover, not the full conversation.
+- Files that git ignores, such as `.env`, and services on your computer are not available in the cloud.
+- The cloud session can use the apps connected to your Claude account, such as Slack and Asana.
+- Each handoff leaves a switched-off entry in your [scheduled tasks](https://claude.ai/code/routines). It does not run again. The plugin starts cloud sessions this way because `claude --cloud` only works in a terminal you opened yourself.
+
+## Develop
+
+Try local changes with `claude --plugin-dir ./plugins/cloud`, and check them with `claude plugin validate .` and `claude plugin validate ./plugins/cloud`.
