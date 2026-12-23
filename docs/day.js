@@ -25,7 +25,7 @@ let settled = time;
 let frame = 0;
 
 function partOf(value) {
-  if (value < 24) return "evening";
+  if (value < 23.5) return "evening";
   return value < 75 ? "night" : "morning";
 }
 
