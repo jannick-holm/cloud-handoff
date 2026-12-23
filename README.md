@@ -2,6 +2,8 @@
 
 A Claude Code plugin that moves a thread to a Claude cloud session, so the work goes on while your computer is off, and brings it back into the same thread.
 
+See how it works: https://jannick-holm.github.io/cloud-handoff/
+
 ## Install
 
 ```
