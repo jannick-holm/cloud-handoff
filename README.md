@@ -25,7 +25,7 @@ Before you leave, in the thread you are working in:
 /cloud:handoff finish the form validation and get the tests passing
 ```
 
-You get a link to the cloud session. Follow it or reply to it there, or in the Claude app. When you are back, in the same thread:
+You get a link to the cloud session, and it is in your session list at [claude.ai/code](https://claude.ai/code). Follow it or reply to it there, or in the Claude app. When you are back, in the same thread:
 
 ```
 /cloud:back
@@ -45,7 +45,8 @@ It works in any app that runs Claude Code, such as the terminal or T3 Code.
 
 1. Reads what the cloud session did.
 2. Fast-forwards the branch. It stops if both sides changed.
-3. Reports what was done, decided and left over.
+3. Archives the cloud session, so it leaves your list. It keeps the session if some work was not pushed.
+4. Reports what was done, decided and left over.
 
 To change the environment for a repository, run `git config --unset claude.cloudenvironment` and hand off again.
 
@@ -54,7 +55,8 @@ To change the environment for a repository, run `git config --unset claude.cloud
 - The cloud session gets a written handover, not the full conversation.
 - Files that git ignores, such as `.env`, and services on your computer are not available in the cloud.
 - The cloud session can use the apps connected to your Claude account, such as Slack and Asana.
-- Each handoff leaves a switched-off entry in your [scheduled tasks](https://claude.ai/code/routines). It does not run again. The plugin starts cloud sessions this way because `claude --cloud` only works in a terminal you opened yourself.
+- Archived sessions stay readable under [Archived](https://claude.ai/code/sessions?surface=archived), and you can unarchive them.
+- Each handoff leaves a switched-off helper in your [scheduled tasks](https://claude.ai/code/routines). It starts the cloud session, and `/cloud:back` uses it again to archive the session. It never runs on its own. The plugin works this way because `claude --cloud` only works in a terminal you opened yourself.
 
 ## Develop
 
