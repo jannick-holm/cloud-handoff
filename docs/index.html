@@ -9,109 +9,149 @@
 <meta property="og:description" content="Leave your desk. The thread keeps running. A Claude Code plugin with two commands: one out, one back.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jannick-holm.github.io/cloud-handoff/">
-<meta name="theme-color" content="#0d2350">
+<meta name="theme-color" content="#b9b2dc">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script src="lap.js" defer></script>
+<script src="day.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#how">Skip to how it works</a>
 
+<svg class="defs" aria-hidden="true" width="0" height="0">
+  <symbol id="branch" viewBox="0 0 900 900" overflow="visible">
+      <path class="stem" stroke-width="17" d="M930 10C760 110 600 200 430 380C300 520 230 690 190 860"/>
+      <path class="stem" stroke-width="9" d="M640 186C560 170 470 130 420 30"/>
+      <path class="stem" stroke-width="9" d="M452 356C540 400 640 470 670 620"/>
+      <path class="stem" stroke-width="8" d="M300 545C220 520 150 470 110 380"/>
+      <path class="stem" stroke-width="8" d="M780 98C800 180 850 260 860 370"/>
+      <g transform="translate(769 106) rotate(289) scale(1.00)"><path d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(630 201) rotate(173) scale(0.97)"><path class="new" style="--at:0.663" d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(511 300) rotate(280) scale(1.01)"><path d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(393 423) rotate(173) scale(0.98)"><path d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(323 523) rotate(266) scale(1.07)"><path class="new" style="--at:0.300" d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(267 628) rotate(160) scale(0.92)"><path d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(224 738) rotate(242) scale(1.08)"><path class="new" style="--at:0.333" d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(192 850) rotate(197) scale(0.83)"><path d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(538 150) rotate(-0) scale(1.13)"><path d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(496 124) rotate(-107) scale(1.02)"><path class="new" style="--at:0.630" d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(454 83) rotate(6) scale(0.82)"><path class="new" style="--at:0.399" d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(420 30) rotate(-26) scale(0.84)"><path d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(545 414) rotate(83) scale(0.90)"><path class="new" style="--at:0.465" d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(587 453) rotate(180) scale(0.97)"><path d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(626 505) rotate(98) scale(1.09)"><path class="new" style="--at:0.432" d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(654 562) rotate(212) scale(1.02)"><path d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(670 620) rotate(169) scale(1.03)"><path class="new" style="--at:0.531" d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(210 502) rotate(-4) scale(0.91)"><path class="new" style="--at:0.366" d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(167 466) rotate(-106) scale(1.14)"><path d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(134 425) rotate(25) scale(1.05)"><path class="new" style="--at:0.498" d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(110 380) rotate(-28) scale(0.89)"><path d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(810 187) rotate(111) scale(0.84)"><path d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(831 245) rotate(218) scale(0.95)"><path class="new" style="--at:0.597" d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(850 307) rotate(108) scale(0.94)"><path d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+      <g transform="translate(860 370) rotate(184) scale(1.09)"><path class="new" style="--at:0.564" d="M0 0C-34 -26 -42 -78 -4 -132C38 -84 34 -30 0 0Z"/></g>
+  </symbol>
+</svg>
+
 <main>
-<div class="stadium" data-leg="home">
-  <p class="name">Cloud handoff</p>
-  <nav class="links" aria-label="Page">
-    <a class="to-how" href="#how">How it works</a>
-    <a class="to-install" href="#install">Install</a>
-    <a class="to-github" href="https://github.com/jannick-holm/cloud-handoff">GitHub</a>
-  </nav>
-
-  <div class="track" aria-hidden="true">
-    <div class="shade shade-far"></div>
-    <div class="shade shade-near"></div>
-    <div class="line line-1"></div>
-    <div class="line line-2"></div>
-    <div class="zone zone-out"></div>
-    <div class="zone zone-in"></div>
-    <span class="paint paint-far">The cloud</span>
-    <span class="paint paint-near">Your computer</span>
-    <span class="commit">commit</span>
-    <span class="commit">commit</span>
-    <span class="commit">commit</span>
-    <div class="baton"><span>your branch</span></div>
+<section class="window" data-part="evening" aria-labelledby="title">
+  <div class="wall" aria-hidden="true">
+    <div class="panes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <svg class="branch"><use href="#branch"/></svg>
   </div>
 
-  <div class="infield">
-    <div class="pitch">
-      <h1><span>Leave your desk.</span> <span>The thread keeps running.</span></h1>
-      <p class="lede">Cloud handoff is a Claude Code plugin. One command sends your thread to a Claude cloud session. One command brings the work back.</p>
-      <div class="install">
-        <pre id="commands"><code><span>claude plugin marketplace add jannick-holm/cloud-handoff</span>
-<span>claude plugin install cloud@cloud-handoff</span></code></pre>
-        <button class="copy" type="button" data-copy="commands">Copy install commands</button>
-      </div>
-      <p class="status" role="status">Press <code>/cloud:handoff</code> to see a lap.</p>
-    </div>
-    <div class="exchange exchange-out">
-      <button type="button" class="run" data-run="out"><code>/cloud:handoff</code></button>
-      <p>when you leave</p>
-    </div>
-    <div class="exchange exchange-in">
-      <button type="button" class="run" data-run="in" aria-disabled="true"><code>/cloud:back</code></button>
-      <p>when you return</p>
+  <div class="top">
+    <p class="name">Cloud handoff</p>
+    <nav aria-label="Page">
+      <a class="to-how" href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/jannick-holm/cloud-handoff">GitHub</a>
+    </nav>
+  </div>
+
+  <div class="pitch">
+    <h1 id="title"><span>Leave your desk.</span> <span>The thread keeps running.</span></h1>
+    <p class="lede">Cloud handoff is a Claude Code plugin. One command sends your thread to a Claude cloud session. One command brings the work back.</p>
+    <div class="install">
+      <button class="copy" type="button" data-copy="commands">Copy install commands</button>
+      <pre id="commands"><code><span>claude plugin marketplace add <b>jannick-holm/cloud-handoff</b></span>
+<span>claude plugin install <b>cloud@cloud-handoff</b></span></code></pre>
     </div>
   </div>
-</div>
 
-<section class="legs" id="how" aria-labelledby="how-title">
+  <div class="day">
+    <div class="end">
+      <p>You leave</p>
+      <button type="button" data-to="50"><code>/cloud:handoff</code></button>
+    </div>
+    <p class="status" role="status">Press <code>/cloud:handoff</code>, or drag the sun.</p>
+    <div class="end end-back">
+      <p>You are back</p>
+      <button type="button" data-to="100"><code>/cloud:back</code></button>
+    </div>
+    <div class="sky"><input type="range" min="0" max="100" value="0" aria-label="Time of day" aria-valuetext="Evening, at your desk"></div>
+  </div>
+</section>
+
+<section class="leave" id="how" aria-labelledby="leave-title">
+  <div class="panes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="intro">
-    <h2 id="how-title"><code>/cloud:handoff</code> when you leave</h2>
-    <p>Type it in the thread you are working in, and say what should happen next.</p>
+    <h2 id="leave-title"><code>/cloud:handoff</code> when you leave</h2>
+    <p>It is 17:40 and the tests still fail. Type the command in the thread you are working in, and say what should happen next.</p>
     <p class="say"><code>/cloud:handoff finish the form validation and get the tests passing</code></p>
   </div>
-  <ol class="lanes">
-    <li><div><h3>Your work goes on a branch</h3><p>Claude commits the thread’s work and pushes the branch to GitHub. If you are on the default branch, it makes a new one first.</p></div></li>
-    <li><div><h3>Claude writes the handover</h3><p>The goal, the decisions and why, what is done, what is left, and how to check it.</p></div></li>
-    <li><div><h3>One cloud session takes over</h3><p>You get a link to it, and you can shut your computer down. The session commits and pushes to the same branch as it goes.</p></div></li>
-  </ol>
-
-  <div class="away">
-    <h2>While you are away</h2>
-    <p>Follow the session in the browser or the Claude app, and answer there if it asks you something.</p>
-  </div>
-
-  <div class="intro">
-    <h2><code>/cloud:back</code> when you return</h2>
-    <p>Type it in the same thread. There is nothing to paste and nothing to look up.</p>
-  </div>
-  <ol class="lanes lanes-home">
-    <li><div><h3>Claude reads what happened</h3><p>It goes through the cloud session’s log, including anything you told it on the way.</p></div></li>
-    <li><div><h3>Your branch catches up</h3><p>The new commits are pulled into your local branch.</p></div></li>
-    <li><div><h3>You get a report</h3><p>What was done, what was decided and what is left. Then you carry on in the thread you left.</p></div></li>
+  <ol class="steps">
+    <li><h3>Your work goes on a branch</h3><p>Claude commits the thread’s work and pushes the branch to GitHub. If you are on the default branch, it makes a new one first.</p></li>
+    <li><h3>Claude writes the handover</h3><p>The goal, the decisions and why, what is done, what is left, and how to check it.</p></li>
+    <li><h3>One cloud session takes over</h3><p>You get a link to it, and you can shut your computer down. The session commits and pushes to the same branch as it goes.</p></li>
   </ol>
 </section>
 
-<section class="field" aria-labelledby="field-title">
-  <h2 id="field-title">What crosses over, and what stays</h2>
-  <div class="halves">
-    <div>
-      <h3>Goes to the cloud</h3>
-      <ul>
-        <li>Your branch, with the work committed</li>
-        <li>The written handover</li>
-        <li>The next task you typed</li>
-        <li>Access to the apps connected to your Claude account, such as Slack and Asana</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Stays on your computer</h3>
-      <ul>
-        <li>The full conversation. The cloud session only gets the handover</li>
-        <li>Files that Git ignores, such as <code>.env</code></li>
-        <li>Databases and servers running on your computer</li>
-      </ul>
-    </div>
+<div class="bands dusk" aria-hidden="true"><i></i><i></i></div>
+
+<section class="away" aria-labelledby="away-title">
+  <div class="panes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <svg class="branch" aria-hidden="true"><use href="#branch"/></svg>
+  <div class="intro">
+    <h2 id="away-title">While you are away</h2>
+    <p>It is midnight and your computer is off. Follow the session in the browser or the Claude app, and answer there if it asks you something.</p>
+    <p>Each new leaf on this branch stands for a commit.</p>
+  </div>
+</section>
+
+<div class="bands dawn" aria-hidden="true"><i></i><i></i></div>
+
+<section class="back" aria-labelledby="back-title">
+  <div class="panes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="intro">
+    <h2 id="back-title"><code>/cloud:back</code> when you return</h2>
+    <p>It is 08:10. Type the command in the same thread. There is nothing to paste and nothing to look up.</p>
+  </div>
+  <ol class="steps">
+    <li><h3>Claude reads what happened</h3><p>It goes through the cloud session’s log, including anything you told it on the way.</p></li>
+    <li><h3>Your branch catches up</h3><p>The new commits are pulled into your local branch.</p></li>
+    <li><h3>You get a report</h3><p>What was done, what was decided and what is left. Then you carry on in the thread you left.</p></li>
+  </ol>
+</section>
+
+<section class="cross" aria-labelledby="cross-title">
+  <h2 id="cross-title">What crosses over, and what stays</h2>
+  <div class="lit">
+    <h3>Goes to the cloud</h3>
+    <ul>
+      <li>Your branch, with the work committed</li>
+      <li>The written handover</li>
+      <li>The next task you typed</li>
+      <li>Access to the apps connected to your Claude account, such as Slack and Asana</li>
+    </ul>
+  </div>
+  <div class="shade">
+    <h3>Stays on your computer</h3>
+    <ul>
+      <li>The full conversation. The cloud session only gets the handover</li>
+      <li>Files that Git ignores, such as <code>.env</code></li>
+      <li>Databases and servers running on your computer</li>
+    </ul>
   </div>
 </section>
 
@@ -123,28 +163,24 @@
     <div><dt>Both sides have new commits</dt><dd>Nothing is merged. You see the commits on each side.</dd></div>
     <div><dt>The repository is not on GitHub</dt><dd>The handoff stops before it changes anything.</dd></div>
   </dl>
-  <p>Claude is told never to force-push and never to push your default branch. The cloud session is told to push only to your branch, and never to merge.</p>
+  <p class="never">Claude is told never to force-push and never to push your default branch. The cloud session is told to push only to your branch, and never to merge.</p>
 </section>
 
 <section class="start" id="install" aria-labelledby="install-title">
-  <h2 id="install-title">Install it</h2>
-  <ol>
+  <div class="panes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <svg class="branch" aria-hidden="true"><use href="#branch"/></svg>
+  <h2 id="install-title">Install it before you leave today</h2>
+  <ol class="steps">
     <li>
       <h3>Run this in a terminal</h3>
       <div class="install">
-        <pre id="commands-again"><code><span>claude plugin marketplace add jannick-holm/cloud-handoff</span>
-<span>claude plugin install cloud@cloud-handoff</span></code></pre>
+        <pre id="commands-again"><code><span>claude plugin marketplace add <b>jannick-holm/cloud-handoff</b></span>
+<span>claude plugin install <b>cloud@cloud-handoff</b></span></code></pre>
         <button class="copy" type="button" data-copy="commands-again">Copy install commands</button>
       </div>
     </li>
-    <li>
-      <h3>Connect GitHub, once</h3>
-      <p>In Claude Code, run <code>/web-setup</code>. It connects GitHub to your Claude account.</p>
-    </li>
-    <li>
-      <h3>Hand off a thread</h3>
-      <p>Start a new thread in the terminal, T3 Code or any app that runs Claude Code. When it is time to go, type <code>/cloud:handoff</code>.</p>
-    </li>
+    <li><h3>Connect GitHub, once</h3><p>In Claude Code, run <code>/web-setup</code>. It connects GitHub to your Claude account.</p></li>
+    <li><h3>Hand off a thread</h3><p>Start a new thread in the terminal, T3 Code or any app that runs Claude Code. When it is time to go, type <code>/cloud:handoff</code>.</p></li>
   </ol>
   <p class="needs">You need Claude Code 2.1.227 or later, signed in with a claude.ai plan, and a repository on GitHub. Each handoff leaves a switched-off entry in your <a href="https://claude.ai/code/routines">scheduled tasks</a>. It does not run again.</p>
 </section>
