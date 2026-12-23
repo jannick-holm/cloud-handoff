@@ -1,6 +1,7 @@
 {
   "name": "cloud",
   "displayName": "Cloud handoff",
+  "version": "1.0.0",
   "description": "Hand a Claude Code thread to a cloud session so work goes on while your computer is off, then bring it back",
   "author": { "name": "jannick-holm" },
   "keywords": ["cloud", "handoff", "t3-code"],
