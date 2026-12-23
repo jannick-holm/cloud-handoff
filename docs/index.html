@@ -103,7 +103,7 @@
   <ol class="steps">
     <li><h3>Your work goes on a branch</h3><p>Claude commits the thread’s work and pushes the branch to GitHub. If you are on the default branch, it makes a new one first.</p></li>
     <li><h3>Claude writes the handover</h3><p>The goal, the decisions and why, what is done, what is left, and how to check it.</p></li>
-    <li><h3>One cloud session takes over</h3><p>You get a link to it, and you can shut your computer down. The session commits and pushes to the same branch as it goes.</p></li>
+    <li><h3>One cloud session takes over</h3><p>It installs the project and runs the tests first. When that works, you can shut your computer down. The session commits and pushes to the same branch as it goes.</p></li>
   </ol>
 </section>
 
@@ -114,7 +114,7 @@
   <svg class="branch" aria-hidden="true"><use href="#branch"/></svg>
   <div class="intro">
     <h2 id="away-title">While you are away</h2>
-    <p>It is midnight and your computer is off. Find the session in your list at <a href="https://claude.ai/code">claude.ai/code</a> or in the Claude app, and answer there if it asks you something.</p>
+    <p>It is midnight and your computer is off. Find the session in your list at <a href="https://claude.ai/code">claude.ai/code</a> or in the Claude app. It sends a notification to your phone when it is done or needs an answer.</p>
     <p>Each new leaf on this branch stands for a commit.</p>
   </div>
 </section>
@@ -125,7 +125,7 @@
   <div class="panes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="intro">
     <h2 id="back-title"><code>/cloud:back</code> when you return</h2>
-    <p>It is 08:10. Type the command in the same thread. There is nothing to paste and nothing to look up.</p>
+    <p>It is 08:10. Type the command in the same thread. There is nothing to paste and nothing to look up. On another computer, type it in a clone of the same repository.</p>
   </div>
   <ol class="steps">
     <li><h3>Claude reads what happened</h3><p>It goes through the cloud session’s log, including anything you told it on the way.</p></li>
@@ -162,6 +162,7 @@
     <div><dt>A file looks like a secret</dt><dd>Claude asks what to do with it before anything is committed.</dd></div>
     <div><dt>Some changes belong to other work</dt><dd>Claude asks before it takes them along.</dd></div>
     <div><dt>Both sides have new commits</dt><dd>Nothing is merged. You see the commits on each side.</dd></div>
+    <div><dt>The cloud setup does not work</dt><dd>You hear what is missing before you leave.</dd></div>
     <div><dt>The repository is not on GitHub</dt><dd>The handoff stops before it changes anything.</dd></div>
   </dl>
   <p class="never">Claude is told never to force-push and never to push your default branch. The cloud session is told to push only to your branch, and never to merge.</p>
@@ -183,7 +184,7 @@
     <li><h3>Connect GitHub, once</h3><p>In Claude Code, run <code>/web-setup</code>. It connects GitHub to your Claude account.</p></li>
     <li><h3>Hand off a thread</h3><p>Start a new thread in the terminal, T3 Code or any app that runs Claude Code. When it is time to go, type <code>/cloud:handoff</code>.</p></li>
   </ol>
-  <p class="needs">You need Claude Code 2.1.227 or later, signed in with a claude.ai plan, and a repository on GitHub. Each handoff leaves a switched-off helper in your <a href="https://claude.ai/code/routines">scheduled tasks</a>. It never runs on its own.</p>
+  <p class="needs">You need Claude Code 2.1.227 or later, signed in with a claude.ai plan, and a repository on GitHub. The plugin keeps one switched-off helper in your <a href="https://claude.ai/code/routines">scheduled tasks</a>. It never runs on its own.</p>
 </section>
 </main>
 
